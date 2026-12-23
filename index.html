@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#FFF8F0" />
+  <title>CHATTING JUNCTION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 1. SPLASH SCREEN -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-card">
+      <div class="splash-doodle" aria-hidden="true">
+        <svg width="74" height="74" viewBox="0 0 80 80" fill="none">
+          <rect x="10" y="14" width="60" height="46" rx="20" fill="#FFD6E8" stroke="#2D2A32" stroke-width="3.5"/>
+          <path d="M24 60L18 71L34 60" fill="#FFD6E8" stroke="#2D2A32" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="30" cy="36" r="4" fill="#2D2A32"/>
+          <circle cx="50" cy="36" r="4" fill="#2D2A32"/>
+          <path d="M35 44C37.5 47 42.5 47 45 44" stroke="#2D2A32" stroke-width="3.2" stroke-linecap="round"/>
+          <circle cx="22" cy="41" r="3.5" fill="#FF9EBB" opacity="0.8"/>
+          <circle cx="58" cy="41" r="3.5" fill="#FF9EBB" opacity="0.8"/>
+        </svg>
+      </div>
+      <p class="splash-presents">KALUA X presents</p>
+      <h1 class="splash-title">CHATTING JUNCTION</h1>
+      <div class="splash-loader"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL (Mobile full-screen, Tablet/PC centered card) -->
+  <div id="app-shell" class="app-shell">
+
+    <!-- 2. HOME / START SCREEN -->
+    <section id="home-view" class="view active">
+      <div class="home-content">
+        <div class="floating-badge">✨ 100% Anonymous • No Login</div>
+
+        <div class="hero-mascot" aria-hidden="true">
+          <svg width="124" height="124" viewBox="0 0 120 120" fill="none">
+            <!-- Cute pastel cloud/chat buddy -->
+            <circle cx="60" cy="60" r="48" fill="#E9D8FD" stroke="#2D2A32" stroke-width="3.5"/>
+            <rect x="26" y="34" width="68" height="48" rx="22" fill="#FFFDF9" stroke="#2D2A32" stroke-width="3.5"/>
+            <path d="M40 82L34 94L52 82" fill="#FFFDF9" stroke="#2D2A32" stroke-width="3.5" stroke-linejoin="round"/>
+            <circle cx="46" cy="56" r="4.5" fill="#2D2A32"/>
+            <circle cx="74" cy="56" r="4.5" fill="#2D2A32"/>
+            <circle cx="47.5" cy="54.5" r="1.5" fill="#FFFFFF"/>
+            <circle cx="75.5" cy="54.5" r="1.5" fill="#FFFFFF"/>
+            <path d="M53 64C56.5 68 63.5 68 67 64" stroke="#2D2A32" stroke-width="3.2" stroke-linecap="round"/>
+            <ellipse cx="37" cy="62" rx="5" ry="3" fill="#FFB3C6"/>
+            <ellipse cx="83" cy="62" rx="5" ry="3" fill="#FFB3C6"/>
+            <!-- Sparkles -->
+            <path d="M18 24L21 16L24 24L32 27L24 30L21 38L18 30L10 27L18 24Z" fill="#FFE066" stroke="#2D2A32" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="101" cy="28" r="5" fill="#B8F2E6" stroke="#2D2A32" stroke-width="2.2"/>
+          </svg>
+        </div>
+
+        <h2 class="brand-heading">CHATTING JUNCTION</h2>
+        <p class="brand-sub">Tap once, meet a random stranger, talk freely. Zero history, instant vanish.</p>
+
+        <button id="btn-start-chat" class="btn-cartoon btn-primary btn-big" type="button">
+          <span>Start Random Chat</span>
+          <span class="btn-emoji">💬</span>
+        </button>
+
+        <div class="feature-pills">
+          <span class="pill">🔒 Zero Logs</span>
+          <span class="pill">⚡ Instant Match</span>
+          <span class="pill">🛡️ Clean Chat</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CHAT SCREEN -->
+    <section id="chat-view" class="view">
+      <!-- Top Bar -->
+      <header class="chat-header">
+        <div class="header-left">
+          <div class="stranger-avatar" aria-hidden="true">🧸</div>
+          <div class="header-info">
+            <h3 class="header-title">Stranger</h3>
+            <div id="status-pill" class="status-pill searching">
+              <span class="status-dot"></span>
+              <span id="status-text">Searching...</span>
+            </div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-skip" class="btn-cartoon btn-warn btn-sm" type="button" title="Find new stranger">
+            Skip ⏭️
+          </button>
+          <button id="btn-disconnect" class="btn-cartoon btn-danger btn-sm" type="button" title="Leave chat">
+            End
+          </button>
+        </div>
+      </header>
+
+      <!-- Messages Area -->
+      <main id="chat-messages" class="chat-messages" aria-live="polite">
+        <!-- Searching State Overlay -->
+        <div id="searching-banner" class="state-card">
+          <div class="radar-cute">
+            <div class="radar-ring"></div>
+            <div class="radar-core">🔍</div>
+          </div>
+          <h4>Finding a cute random stranger...</h4>
+          <p>Hang tight! Connecting you as soon as someone joins.</p>
+        </div>
+
+        <!-- Disconnected State Card -->
+        <div id="disconnected-banner" class="state-card hidden">
+          <div class="state-emoji">💨</div>
+          <h4>Stranger left the chat</h4>
+          <p>All messages have been wiped from memory.</p>
+          <button id="btn-find-new" class="btn-cartoon btn-primary" type="button">
+            Find New Stranger ✨
+          </button>
+        </div>
+      </main>
+
+      <!-- Floating New Message Pill -->
+      <button id="btn-new-msg" class="new-msg-pill hidden" type="button">
+        New message ↓
+      </button>
+
+      <!-- Typing Indicator -->
+      <div id="typing-bar" class="typing-bar hidden">
+        <div class="typing-bubble">
+          <span></span><span></span><span></span>
+        </div>
+        <span class="typing-label">Stranger is typing...</span>
+      </div>
+
+      <!-- Reply / Edit Preview Bar -->
+      <div id="context-bar" class="context-bar hidden">
+        <div class="context-content">
+          <span id="context-label" class="context-label">Replying to Stranger</span>
+          <p id="context-text" class="context-text"></p>
+        </div>
+        <button id="btn-cancel-context" class="icon-btn" type="button" aria-label="Cancel">✕</button>
+      </div>
+
+      <!-- Input Bar -->
+      <footer class="chat-footer">
+        <div class="input-wrap">
+          <textarea
+            id="msg-input"
+            rows="1"
+            maxlength="250"
+            placeholder="Say something nice..."
+            autocomplete="off"
+            autocorrect="on"
+            spellcheck="true"
+            disabled
+          ></textarea>
+          <button id="btn-send" class="btn-send" type="button" disabled aria-label="Send message">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M21 3L10 14" stroke="#2D2A32" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M21 3L14.5 21L10 14L3 9.5L21 3Z" fill="#FFE066" stroke="#2D2A32" stroke-width="2.4" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Action Sheet for Reply / Edit / Unsend -->
+  <div id="msg-menu-backdrop" class="menu-backdrop hidden">
+    <div id="msg-menu" class="msg-menu">
+      <button id="menu-reply" class="menu-item" type="button">↩️ Reply</button>
+      <button id="menu-edit" class="menu-item hidden" type="button">✏️ Edit</button>
+      <button id="menu-unsend" class="menu-item danger hidden" type="button">🗑️ Unsend for both</button>
+      <button id="menu-cancel" class="menu-item muted" type="button">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Subtle Toast Notification -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <!-- Supabase JS v2 CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="guard.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
